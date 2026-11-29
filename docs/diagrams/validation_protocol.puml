@@ -4,7 +4,7 @@ title How the method was checked on the labelled data, and what that cannot show
 
 rectangle "**Leave one run out**  (4 folds, one shown)\n\n|= run |= HackRF |= Pluto |\n| 1 |<$TEAL> <color:#FFFFFF>fit</color> |<$TEAL> <color:#FFFFFF>fit</color> |\n| 2 |<$TEAL> <color:#FFFFFF>fit</color> |<$TEAL> <color:#FFFFFF>fit</color> |\n| 3 |<$TEAL> <color:#FFFFFF>fit</color> |<$TEAL> <color:#FFFFFF>fit</color> |\n| 4 |<$AMBER> test |<$AMBER> test |\n\nBoth receivers of an emission are\nalways held out together." as loro <<data>>
 
-rectangle "**Leave one run out x leave one radio out**\n(20 or 24 folds)\n\n|= run |= HackRF |= Pluto |\n| 1-3 |<$TEAL> <color:#FFFFFF>fit, one radio removed</color> |<$TEAL> <color:#FFFFFF>fit, one radio removed</color> |\n| 4 |<$AMBER> test, that radio = unknown |<$AMBER> test, that radio = unknown |\n\nThe open-set number. Honest only for D01 and D04:\nholding out D02, D03 or D05 removes its marker\nclass, so it is rejected by construction." as lodo <<data>>
+rectangle "**Leave one run out x leave one radio out**\n(20 or 24 folds)\n\n|= run |= HackRF |= Pluto |\n| 1-3 |<$TEAL> <color:#FFFFFF>fit, one radio removed</color> |<$TEAL> <color:#FFFFFF>fit, one radio removed</color> |\n| 4 |<$AMBER> test, that radio = unknown |<$AMBER> test, that radio = unknown |\n\nThe open-set number. Fair test only for D01 and D04:\nholding out D02, D03 or D05 removes its marker\nclass, so it is rejected by construction." as lodo <<data>>
 
 rectangle "**Cross-receiver, run held out too**\n(8 folds, 40 with a radio held out)\n\n|= run |= HackRF |= Pluto |\n| 1-3 |<$TEAL> <color:#FFFFFF>fit</color> | not used |\n| 4 | not used |<$AMBER> test |\n\nNever the same emission on both sides.\nThen the other direction." as xrx <<data>>
 
