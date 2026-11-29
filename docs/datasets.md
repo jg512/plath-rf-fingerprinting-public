@@ -94,10 +94,11 @@ Zahid et al., *Data in Brief* 59 (2025) 111387. Zenodo record
 Short recordings of 27 analogue FM handhelds (Cobra, ICOM, Retevis, Samcom, Uniden) on one receiver, mostly speech,
 over several weeks. It is the only public set of analogue FM handhelds we found.
 
-**What we used it for:** three statistics that one training session cannot give
+**What we used it for:** four things that one training session cannot give
 ([Domain knowledge](domain-knowledge.md#12-what-the-external-dataset-contributed)): the spread of the crystal offset
-among same-model units, the movement of one unit within a session and across days, and how noise floors follow the
-signal-to-noise ratio. They set the ±0.6 ppm tolerance and the decision to distrust floors.
+among same-model units, the movement of one unit within a session and across days, how noise floors follow the
+signal-to-noise ratio, and whether units of one model share a spectral line. The first three set the ±0.6 ppm
+tolerance and the decision to distrust floors.
 
 **What we did not do:** train on it, tune thresholds on it by search, or read it from any code in this repository.
 
@@ -127,7 +128,7 @@ make_release("synthetic_release/release", seed=1, with_unstable_lo=True)   # tra
 ```
 
 `make_release` writes a training session at 446 MHz with five radios, a later session at 446 MHz and one at 149 MHz
-with unseen radios, a radio with a copied tone setting, and a receiver whose LO moves. About 500 MB.
+with unseen radios, a radio with a copied tone setting, and a receiver whose LO moves. About 650 MB.
 
 The synthetic data shows that the code paths work. It is far cleaner than real recordings and proves nothing about
 accuracy.

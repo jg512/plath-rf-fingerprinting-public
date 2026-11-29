@@ -16,7 +16,7 @@
   "b": -3.9003020326006683
  },
  "results": {
-  "v3": {
+  "baseline_hand_set_scores": {
    "auroc_pooled": 0.6682197599259542,
    "tpr5_pooled": 0.2959701178864765,
    "auroc_per_domain": 0.6630015497845053,
@@ -29,7 +29,7 @@
    "auroc_xrx_impostor": 0.6803014472097731,
    "tpr5_xrx_impostor": 0.26405228758169935
   },
-  "v2lib": {
+  "baseline_library_scores": {
    "auroc_pooled": 0.7940269795400425,
    "tpr5_pooled": 0.4799215651348063,
    "auroc_per_domain": 0.7965587780018594,

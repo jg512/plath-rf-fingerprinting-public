@@ -60,9 +60,9 @@ One session, one site, 446 MHz, five radios. These parts of the method have neve
 
 What could be checked was checked optimistically: thresholds were chosen on all four runs, not inside the folds, and
 the score weights were picked on the cases they are reported on. Holding out D02, D03 or D05 as "unseen" is close to
-trivial, because their marker class disappears with them. The honest open-set case is D01 or D04 held out. An early
-version scored 0.816 there and flagged only 23 % of the held-out radio's segments. The continuous wander was built
-for exactly that case.
+trivial, because their marker class disappears with them. The case that really tests the open set is D01 or D04
+held out. An early version scored 0.816 there and flagged only 23 % of the held-out radio's segments. The continuous
+wander was built for exactly that case.
 
 ## Thresholds are sharp
 

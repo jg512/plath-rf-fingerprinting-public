@@ -124,9 +124,10 @@ continuity from one segment's end to the next one's start.
 ## 6. External data and sources
 
 * **CommRad RF** (Zahid et al., Data in Brief 2025; Zenodo `10.5281/zenodo.14192970`; CC BY 4.0): recordings of 27
-  analogue FM handhelds. Used offline, for three things: how tightly same-model units bunch in ppm, how far a unit
-  moves within a session and from day to day, and how noise floors follow the signal-to-noise ratio. **No model was
-  trained on it, no code in this repository reads it, and no challenge data was uploaded anywhere.**
+  analogue FM handhelds. Used offline, for four things: how tightly same-model units bunch in ppm, how far a unit
+  moves within a session and from day to day, how noise floors follow the signal-to-noise ratio, and whether units
+  of one model share a spectral line. **No model was trained on it, no code in this repository reads it, and no
+  challenge data was uploaded anywhere.**
 * **Firmware and hardware sources** for the chip family and the receivers (per-band reference trim, frequency step,
   receiver LO behaviour). Listed in [References](references.md).
 

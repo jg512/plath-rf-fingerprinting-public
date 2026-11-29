@@ -57,7 +57,7 @@ The detailed version with every stage, file and threshold is on the [architectur
 
 ## Why it is built this way
 
-The labelled data is tiny. Counting it honestly:
+The labelled data is tiny. Here is all of it:
 
 | What | How much |
 |---|---|

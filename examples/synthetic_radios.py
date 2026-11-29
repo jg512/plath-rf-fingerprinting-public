@@ -25,7 +25,7 @@ def main() -> None:
     a = ap.parse_args()
     data = a.out / "release"
     if not (data / "test" / "meta.csv").exists():
-        print("writing synthetic recordings (about 500 MB) ...", flush=True)
+        print("writing synthetic recordings (about 650 MB) ...", flush=True)
         make_release(data, seed=1, with_unstable_lo=True)
     run.main(["--data", str(data), "--out", str(a.out / "submission.csv"), "--work", str(a.out / "work"),
               "--workers", str(a.workers)])
