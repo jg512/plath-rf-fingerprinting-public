@@ -1,0 +1,14 @@
+plath-rf-fingerprinting
+Copyright (c) 2026 Team ATM. MIT licence, see LICENSE.
+
+This repository contains code from the starter kit of the PLATH RF fingerprinting
+challenge (EDTH Berlin 2026), Copyright (c) 2026 Plath GmbH & Co. KG, MIT licence,
+see starter/LICENSE:
+
+  starter/*.py              unmodified copies of the kit's code files
+  plathfp/metrics.py        copy of starter/evaluate.py
+  plathfp/io.py             load_split and to_complex from starter/load.py; load_split
+                            opens the array through our open_X
+
+The challenge dataset is not part of this repository and is not covered by either
+licence. It is available from the organisers under their own terms.

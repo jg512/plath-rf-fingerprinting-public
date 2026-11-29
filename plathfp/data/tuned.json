@@ -1,0 +1,69 @@
+{
+ "w": {
+  "c": 0.25,
+  "s": 0.0,
+  "r": 2.0,
+  "f": 2.0,
+  "x": 2.0,
+  "k_dev": 1.0
+ },
+ "tol": {
+  "hackrf": 0.4,
+  "pluto": 0.1
+ },
+ "platt": {
+  "a": 1.517056563204939,
+  "b": -3.9003020326006683
+ },
+ "results": {
+  "v3": {
+   "auroc_pooled": 0.6682197599259542,
+   "tpr5_pooled": 0.2959701178864765,
+   "auroc_per_domain": 0.6630015497845053,
+   "auroc_same_natural": 0.5353060399693733,
+   "tpr5_same_natural": 0.2681524799345972,
+   "auroc_same_impostor": 0.7854770351867794,
+   "tpr5_same_impostor": 0.3775146222010817,
+   "auroc_xrx_natural": 0.5079651647813413,
+   "tpr5_xrx_natural": 0.21130062808274522,
+   "auroc_xrx_impostor": 0.6803014472097731,
+   "tpr5_xrx_impostor": 0.26405228758169935
+  },
+  "v2lib": {
+   "auroc_pooled": 0.7940269795400425,
+   "tpr5_pooled": 0.4799215651348063,
+   "auroc_per_domain": 0.7965587780018594,
+   "auroc_same_natural": 0.985109014514303,
+   "tpr5_same_natural": 0.9041913232744438,
+   "auroc_same_impostor": 0.9448461128151213,
+   "tpr5_same_impostor": 0.6881230999308973,
+   "auroc_xrx_natural": 0.8568382541705742,
+   "tpr5_xrx_natural": 0.6715505424295907,
+   "auroc_xrx_impostor": 0.5311960920275551,
+   "tpr5_xrx_impostor": 0.0
+  },
+  "calibrated": {
+   "auroc_pooled": 0.9524759340041807,
+   "tpr5_pooled": 0.8552483569128153,
+   "auroc_per_domain": 0.9574868392348611,
+   "auroc_same_natural": 0.9755476007532916,
+   "tpr5_same_natural": 0.9044473826402584,
+   "auroc_same_impostor": 0.9693930900715513,
+   "tpr5_same_impostor": 0.8972030018939608,
+   "auroc_xrx_natural": 0.9312432384252927,
+   "tpr5_xrx_natural": 0.795481370628898,
+   "auroc_xrx_impostor": 0.9347474671264177,
+   "tpr5_xrx_impostor": 0.8179560474712906
+  },
+  "calibrated_per_domain": {
+   "run1_hackrf": 0.9653631808454606,
+   "run1_pluto": 0.9520004044985948,
+   "run2_hackrf": 0.961404006046863,
+   "run2_pluto": 0.9792328042328042,
+   "run3_hackrf": 0.9533021541950114,
+   "run3_pluto": 0.9549013949013949,
+   "run4_hackrf": 0.9656084656084655,
+   "run4_pluto": 0.9296464276861699
+  }
+ }
+}

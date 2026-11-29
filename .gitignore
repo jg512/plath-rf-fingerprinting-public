@@ -1,0 +1,31 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Challenge data: never commit. The dataset has its own terms and stays local.
+release
+release/
+*.tar
+*.tar.part
+*.rar
+*.sigmf-data
+*.sigmf-meta
+*.tarref
+
+# Everything the pipeline and the experiments write: features, tables, models,
+# submissions. All of it is rebuilt from the raw data.
+work/
+work_*/
+synthetic_release/
+*.npy
+*.npz
+*.pkl
+*.pt
+*.pth
+submission*.csv
+decisions_*.csv
