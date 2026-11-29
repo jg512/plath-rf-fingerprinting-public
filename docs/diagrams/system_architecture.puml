@@ -1,0 +1,63 @@
+@startuml system_architecture
+!include style.iuml
+title The package plathfp, grouped by what each module is for
+left to right direction
+
+package "plathfp" {
+  rectangle "**run.py**\ncommand line, five stages,\nmanifest with SHA-256 per file" as run <<decision>>
+
+  package "read" {
+    rectangle "**io.py**\nopen X.npy (also inside a tar),\nmeta.csv, 5 s segment key" as io <<data>>
+  }
+
+  package "measure  (pure signal processing, no labels)" {
+    rectangle "**demod.py**\ninstantaneous frequency,\ncarrier offset, envelope gate" as demod <<proc>>
+    rectangle "**carrier.py**\nslow track, drift fit,\nwander, carrier chains" as carrier <<proc>>
+    rectangle "**spectra.py**\nband bank per window,\nmedian spectra per segment" as spectra <<proc>>
+    rectangle "**specfeatures.py**\nCTCSS tone, comb, corners\nfrom the median spectra" as spec <<proc>>
+    rectangle "**lines.py**\nD02 line: coarse, coherent\nin Hz, harmonic pair" as lines <<proc>>
+    rectangle "**tones.py**\ntone census, wander of\n114.8 Hz segments" as tones <<proc>>
+    rectangle "**floors.py**\nidle and notched\nFM noise floors" as floors <<proc>>
+  }
+
+  package "stage drivers" {
+    rectangle "**features.py**\nstage 1 and 2:\nthe only code that reads raw I/Q" as features <<proc>>
+    rectangle "**tables.py**\nstage 3: one row\nper 5 s segment" as tables <<proc>>
+  }
+
+  package "know and decide" {
+    rectangle "**markers.py**\nmarker class\nof a segment" as markers <<decision>>
+    rectangle "**library.py**\nsignatures and ppm slots\nfrom labelled segments" as library <<plain>>
+    rectangle "**rules.py**\nstage 4: anchor, slots,\nhierarchy per domain" as rules <<decision>>
+    rectangle "**score.py**\nstage 4: unknown score\n(data/tuned.json)" as score <<decision>>
+    rectangle "**clusters.py**\nstage 5: groups of\nunseen radios" as clusters <<proc>>
+  }
+
+  package "write and check" {
+    rectangle "**submission.py**\nCSV, read back and validated" as submission <<data>>
+    rectangle "**metrics.py**\norganisers' scoring code" as metrics <<plain>>
+  }
+
+  rectangle "**synth.py**\nsimulated FM handhelds and a\nsynthetic release, for tests" as synth <<ghost>>
+}
+
+run --> io
+run --> features
+run --> tables
+run --> rules
+run --> score
+run --> clusters
+run --> submission
+features --> demod
+features --> carrier
+features --> spectra
+features --> lines
+features --> tones
+tables --> spec
+tables --> floors
+tables --> markers
+rules --> library
+rules --> markers
+submission --> metrics
+synth .[#5B6770].> io : writes the same\nfile layout
+@enduml

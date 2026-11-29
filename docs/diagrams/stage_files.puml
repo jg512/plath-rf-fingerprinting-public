@@ -1,0 +1,35 @@
+@startuml stage_files
+!include style.iuml
+title What each stage reads and writes in the work folder
+
+file "release/{train,val,test}/\nX.npy, meta.csv" as raw <<data>>
+
+rectangle "**1 features**\nfeatures.run_split" as s1 <<proc>>
+rectangle "**2 testraw**\nfeatures.run_test_evidence" as s2 <<proc>>
+rectangle "**3 evidence**\ntables.run" as s3 <<proc>>
+rectangle "**4 decide**\nrules.decide\nscore.score" as s4 <<decision>>
+rectangle "**5 cluster**\nclusters.cluster_column\nsubmission.write" as s5 <<proc>>
+
+file "bank_{split}.npy\nfm_{split}.npz\ndrift_{split}.npy\niq_{split}.npz" as f1 <<data>>
+file "lineseg_test.pkl\npairs_test.pkl\nwander_test.pkl" as f2 <<data>>
+file "driftseg_{split}.pkl\niqfeat_{split}.pkl\nhifloor_{split}.pkl\nsegments_trainval.pkl\nsegments_test.pkl" as f3 <<data>>
+file "scored_test.pkl" as f4 <<data>>
+file "decisions_test.csv\nsubmission.csv" as f5 <<data>>
+file "manifest.json\nevery stage adds timings,\nversions, SHA-256 per file" as man <<ghost>>
+file "plathfp/data/tuned.json\nscore weights" as tuned <<plain>>
+
+raw --> s1
+raw --> s2
+s1 --> f1
+s2 --> f2
+f1 --> s3
+s3 --> f3
+f3 --> s4
+f2 --> s4
+tuned --> s4
+s4 --> f4
+f4 --> s5
+f3 --> s5
+s5 --> f5
+s5 ..> man
+@enduml

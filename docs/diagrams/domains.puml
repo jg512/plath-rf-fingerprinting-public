@@ -1,0 +1,45 @@
+@startuml domains
+!include style.iuml
+title Where the labels are and where the test is
+
+frame "Labelled: one session, one site, one band" as L {
+  rectangle "**Training session**\nlab A, indoor, 446.06875 MHz, one day\nfive radios D01-D05, about 30 s per transmission\n4 runs: runs 1-3 = train, run 4 = val" as S1 <<plain>>
+  rectangle "**HackRF One**  8 bit\nlabelled domain 1" as LH <<proc>>
+  rectangle "**ADALM-Pluto**  12 bit\nlabelled domain 2" as LP <<proc>>
+  S1 --> LH : same emissions,
+  S1 --> LP : recorded at once
+}
+
+rectangle "1855 + 591 windows of 0.5 s = about 20 min\n261 segments of 5 s, 38 transmissions\nabout 4 independent emissions per radio\n20 key-ups that contain the turn-on" as counts <<data>>
+
+frame "Test: no labels, radios never seen are mixed in" as T {
+  rectangle "**Same site, later**\n446.06875 MHz, same session\n164 segments" as C1 <<plain>>
+  rectangle "**New site, new day, new band**\n149.100 MHz, about three weeks later\n255 segments" as C2 <<plain>>
+  rectangle "HackRF 446\n74 segments" as T1 <<decision>>
+  rectangle "Pluto 446\n90 segments" as T2 <<decision>>
+  rectangle "HackRF 149\n115 segments" as T3 <<decision>>
+  rectangle "Pluto 149\n140 segments" as T4 <<decision>>
+  C1 --> T1
+  C1 --> T2
+  C2 --> T3
+  C2 --> T4
+}
+
+LH -[hidden]-> counts
+LP -[hidden]-> counts
+counts -[hidden]-> C1
+counts -[hidden]-> C2
+
+note bottom of T3
+  HackRF LO steady here;
+  it was the moving one in training
+end note
+note bottom of T4
+  Pluto LO moves by about 1 ppm
+  inside the session
+end note
+note bottom of T1
+  each amber box is one **domain**:
+  anchored and decided on its own
+end note
+@enduml

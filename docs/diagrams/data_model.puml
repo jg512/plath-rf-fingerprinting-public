@@ -1,0 +1,92 @@
+@startuml data_model
+!include style.iuml
+title Data model: from a window in the release to a row in the submission
+
+class "Window  (release)" as win <<data>> {
+  X.npy row: int16 [samples, 2], I and Q
+  --
+  example_id
+  idx
+  transmission_id
+  window_index, window_start_s
+  contains_onset
+  receiver: hackrf | pluto
+  frequency_hz, fs
+  .. train and val only ..
+  label: D01 ... D05
+  run, session, date, snr_db
+}
+
+class "Window features  (stage 1)" as wf <<proc>> {
+  cfo_hz: carrier offset
+  track[50]: slow carrier track
+  bank[192]: FM, AM, coherence bands
+  cv: envelope CV, signal if < 0.3
+}
+
+class "Segment  (5 s, 10 windows)" as seg <<proc>> {
+  key, test: transmission_id
+  key, train and val: transmission_id + block of 10
+  --
+  domain = receiver + frequency
+  cfo_hz, freq
+  slope, curv, lresid: drift fit
+  ct_f, ct_dev_hz: CTCSS tone
+  sub_f, sub_fm_rel_db: sub-audio comb
+  sp3976, sp7953, am68k: coarse lines
+  b4k, b9k, b17k: idle floors
+  h4k, h9k, h17k, h30k: notched floors
+  mk: marker class
+}
+
+class "Test readings  (stage 2)" as ev <<proc>> {
+  line_dev_hz, line_f_hz, line_excess_db
+  h2_dev_hz, h2_excess_db
+  pair_f, pair_s: harmonic pair
+  onset: key-up inside the segment
+  wander_g, w13, w38, w820
+  f_start, f_end, chain
+}
+
+class "Library  (labelled segments)" as lib <<plain>> {
+  marker class per radio
+  slot centres of D03 and D05, ppm rel. D02
+  drift slope, wander: median, spread
+  floors: median, spread
+}
+
+class "Decision  (stage 4)" as dec <<decision>> {
+  mk_final: marker class used
+  anchor: D02 line | D05 tone | none
+  rel_ppm: offset to the anchor
+  lo_ok: LO stable in the domain
+  pred: D01 ... D05 | unknown
+  d03_by: slot | slot taken | class link
+  base_score
+}
+
+class "Score  (stage 4)" as sc <<decision>> {
+  cand: best candidate radio
+  d2: evidence distance
+  p: probability of an unseen radio
+  excess: cross-receiver count surplus
+  unknown_score
+}
+
+class "Submission row" as sub <<data>> {
+  example_id
+  pred: D01 ... D05 | unknown
+  unknown_score: higher = more likely unseen
+  cluster: U1, U2, ... or empty
+}
+
+win "1" --> "1" wf
+wf "10" --> "1" seg : median over\nsignal windows
+win "10" --> "1" ev : test only,\nwhole segment
+seg "many" --> "1" lib : fit
+seg "1" --> "1" dec
+ev "1" --> "1" dec
+lib --> dec
+dec "1" --> "1" sc
+sc "1" --> "10" sub : one row per window,\nsame call for all ten
+@enduml

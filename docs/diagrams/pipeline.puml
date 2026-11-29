@@ -1,0 +1,33 @@
+@startuml pipeline
+!include style.iuml
+title From raw I/Q to the submission CSV
+
+file "**release/**\nX.npy     int16 I/Q, 0.5 s windows, 200 kS/s\nmeta.csv  receiver, frequency, segment id" as raw <<data>>
+
+rectangle "**1  Window features**\ncarrier offset per window\nslow carrier track, 25 Hz low-pass\nFM, envelope and coherence band bank\nmedian spectra per 5 s segment\n//gate: envelope CV < 0.3 = signal//" as s1 <<proc>>
+
+rectangle "**2  Test segment readings**\nD02 line in Hz, coherent 0.2 Hz FFT\nharmonic pair at f and exactly 2f\ncontinuous carrier wander, 1-20 Hz\ncarrier chains (114.8 Hz tone only)\n//gate: 1-40 Hz deviation, >= 15 dB//" as s2 <<proc>>
+
+rectangle "**3  Segment evidence**\ndrift fit that ignores outliers\nCTCSS tone and deviation, 70 Hz comb\nidle noise floors\nmarker class per segment" as s3 <<proc>>
+
+rectangle "**Library**\nlabelled segments only:\nmarker class per radio\nslots in ppm relative to D02\ndrift, wander, floors" as lib <<plain>>
+
+rectangle "**4a  Decisions per domain**  (one receiver at one frequency)\nanchor on the D02 line, every offset in ppm relative to it\nLO stability check, slots, one group per slot\nD03 +0.72 ppm, D05 -0.69 ppm, tolerance +-0.6 ppm\nD01 if pooled wander > 0.19 Hz, else D04\nunknown unless hardware evidence fits" as s4 <<decision>>
+
+rectangle "**4b  Unknown score**\nevidence distance to the best candidate radio\nlogistic curve, floors for calls that rest on little" as s4b <<decision>>
+
+rectangle "**5  Clusters of unseen radios**\ngroup unknown segments by offset to the anchor\nlink groups across receivers and sites" as s5 <<proc>>
+
+file "**submission.csv**   one row per window\nexample_id, pred, unknown_score, cluster" as out <<data>>
+
+raw --> s1 : every split
+raw --> s2 : test only
+s1 --> s3
+s3 -right-> lib : labelled half
+s3 --> s4 : segment tables
+s2 --> s4
+lib --> s4
+s4 --> s4b
+s4b --> s5
+s5 --> out
+@enduml

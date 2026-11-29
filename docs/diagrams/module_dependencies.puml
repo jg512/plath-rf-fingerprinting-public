@@ -1,0 +1,69 @@
+@startuml module_dependencies
+!include style.iuml
+title Imports inside plathfp (an arrow reads "imports from")
+left to right direction
+
+component "run" as run <<decision>>
+component "features" as features <<proc>>
+component "tables" as tables <<proc>>
+component "rules" as rules <<decision>>
+component "score" as score <<decision>>
+component "clusters" as clusters <<proc>>
+component "submission" as submission <<data>>
+component "metrics" as metrics <<plain>>
+component "markers" as markers <<decision>>
+component "library" as library <<plain>>
+component "lines" as lines <<proc>>
+component "tones" as tones <<proc>>
+component "carrier" as carrier <<proc>>
+component "spectra" as spectra <<proc>>
+component "specfeatures" as spec <<proc>>
+component "floors" as floors <<proc>>
+component "demod" as demod <<proc>>
+component "io" as io <<data>>
+component "synth" as synth <<ghost>>
+
+run --> features
+run --> tables
+run --> rules
+run --> score
+run --> clusters
+run --> submission
+run --> io
+
+features --> carrier
+features --> demod
+features --> io
+features --> lines
+features --> spectra
+features --> tones
+
+tables --> spec
+tables --> carrier
+tables --> floors
+tables --> lines
+tables --> markers
+tables --> spectra
+
+rules --> floors
+rules --> library
+rules --> markers
+score --> floors
+clusters --> score
+submission --> metrics
+
+markers --> lines
+library --> floors
+lines --> demod
+tones --> carrier
+carrier --> io
+floors --> io
+floors --> spectra
+spectra --> demod
+
+legend bottom
+  teal: measurement   amber: decisions   white with teal border: files in and out
+  grey: knowledge from labelled data, and the organisers' scoring code
+  synth imports nothing from the package (numpy, scipy, pandas only)
+endlegend
+@enduml

@@ -1,0 +1,173 @@
+' Shared look for every diagram in this folder.
+' RF-lab palette: white paper, navy ink, teal for data and processing,
+' amber for decisions and thresholds, slate for notes. Flat, square-ish, monospace.
+
+!$NAVY  = "#0B1F3A"
+!$TEAL  = "#0E7C86"
+!$AMBER = "#E8A317"
+!$SLATE = "#5B6770"
+!$GREY  = "#EEF1F4"
+!$WHITE = "#FFFFFF"
+
+skinparam shadowing false
+skinparam roundCorner 4
+skinparam backgroundColor $WHITE
+skinparam defaultFontName Monospaced
+skinparam defaultFontSize 12
+skinparam defaultFontColor $NAVY
+skinparam defaultTextAlignment left
+skinparam padding 3
+skinparam nodesep 34
+skinparam ranksep 38
+skinparam wrapWidth 520
+
+<style>
+root {
+  FontName Monospaced
+  FontSize 12
+  FontColor $NAVY
+  LineColor $NAVY
+  LineThickness 1.2
+  BackgroundColor $GREY
+  RoundCorner 4
+  Shadowing 0
+}
+document {
+  BackgroundColor $WHITE
+}
+title {
+  FontSize 15
+  FontStyle bold
+  FontColor $NAVY
+  BackgroundColor $WHITE
+  LineColor $WHITE
+  Margin 6
+}
+caption {
+  FontSize 11
+  FontColor $SLATE
+  BackgroundColor $WHITE
+}
+legend {
+  FontSize 11
+  FontColor $NAVY
+  BackgroundColor $WHITE
+  LineColor $SLATE
+  RoundCorner 4
+}
+arrow {
+  LineColor $NAVY
+  LineThickness 1.2
+  FontColor $SLATE
+  FontSize 11
+}
+note {
+  BackgroundColor $WHITE
+  LineColor $SLATE
+  FontColor $SLATE
+  FontSize 11
+  RoundCorner 0
+}
+package {
+  BackgroundColor $WHITE
+  LineColor $NAVY
+  FontStyle bold
+}
+frame {
+  BackgroundColor $WHITE
+  LineColor $NAVY
+  FontStyle bold
+}
+rectangle {
+  BackgroundColor $GREY
+  LineColor $NAVY
+}
+component {
+  BackgroundColor $GREY
+  LineColor $NAVY
+}
+database {
+  BackgroundColor $WHITE
+  LineColor $TEAL
+  LineThickness 1.6
+}
+file {
+  BackgroundColor $WHITE
+  LineColor $TEAL
+  LineThickness 1.6
+}
+artifact {
+  BackgroundColor $WHITE
+  LineColor $TEAL
+  LineThickness 1.6
+}
+card {
+  BackgroundColor $GREY
+  LineColor $NAVY
+}
+classDiagram {
+  class {
+    BackgroundColor $GREY
+    LineColor $NAVY
+    header {
+      FontStyle bold
+      BackgroundColor $GREY
+    }
+  }
+}
+activityDiagram {
+  activity {
+    BackgroundColor $GREY
+    LineColor $NAVY
+  }
+  diamond {
+    BackgroundColor $AMBER
+    LineColor $NAVY
+    FontColor $NAVY
+    FontSize 11
+  }
+  partition {
+    BackgroundColor $WHITE
+    LineColor $SLATE
+    FontStyle bold
+  }
+  swimlane {
+    LineColor $SLATE
+  }
+}
+.proc {
+  BackgroundColor $TEAL
+  LineColor $NAVY
+  FontColor $WHITE
+}
+.data {
+  BackgroundColor $WHITE
+  LineColor $TEAL
+  LineThickness 1.6
+  FontColor $NAVY
+}
+.decision {
+  BackgroundColor $AMBER
+  LineColor $NAVY
+  FontColor $NAVY
+}
+.known {
+  BackgroundColor $NAVY
+  LineColor $NAVY
+  FontColor $WHITE
+}
+.plain {
+  BackgroundColor $GREY
+  LineColor $NAVY
+  FontColor $NAVY
+}
+.ghost {
+  BackgroundColor $WHITE
+  LineColor $SLATE
+  FontColor $SLATE
+}
+</style>
+
+hide empty members
+hide circle
+hide stereotype

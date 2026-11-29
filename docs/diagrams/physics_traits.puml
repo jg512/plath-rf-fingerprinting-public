@@ -1,0 +1,57 @@
+@startuml physics_traits
+!include style.iuml
+title Trait, its cause, and whether it survives a new receiver or a new band
+left to right direction
+
+rectangle "crystal of the radio\n(reference for carrier\nand tone)" as xtal <<plain>>
+rectangle "free-running oscillator\ninside D02, on a timer" as osc <<plain>>
+rectangle "short-term noise of the\nreference / VCO path" as noise <<plain>>
+rectangle "crystal warming up\nwhile keyed" as warm <<plain>>
+rectangle "firmware setting\n(menu, programming cable)" as fw <<plain>>
+rectangle "receiver: LO error and drift,\nown spurs, noise, ADC, AGC" as rx <<plain>>
+
+rectangle "**offset in ppm relative to an anchor radio**\nreceiver: yes (LO cancels)   band/day: within 0.6 ppm" as t_rel <<proc>>
+rectangle "**line near 3976 Hz and exactly 2f**\nreceiver: yes   band: yes, a few Hz lower" as t_line <<proc>>
+rectangle "**carrier wander 1-20 Hz**\nreceiver: yes (same Hz on both)   band/day: untested" as t_wander <<proc>>
+rectangle "**drift slope while keyed**\nreceiver: yes   depends on warm-up state" as t_drift <<proc>>
+rectangle "**CTCSS tone and deviation**\nreceiver: yes   band: yes, unless reprogrammed" as t_tone <<decision>>
+rectangle "**idle FM noise floors**\nreceiver: Pluto only   band: no, follow SNR" as t_floor <<decision>>
+rectangle "**absolute carrier offset**\nreceiver: no   band: no" as t_abs <<ghost>>
+rectangle "**HackRF 68.58 kHz line, 13 kHz comb**\nI/Q imbalance, DC offset" as t_rx <<ghost>>
+
+rectangle "identity axis:\nslots for D03 and D05" as u_id <<known>>
+rectangle "names D02,\nanchors the domain" as u_anchor <<known>>
+rectangle "splits D01 from D04" as u_split <<known>>
+rectangle "narrows the candidates,\nnever decides alone" as u_narrow <<decision>>
+rectangle "gross check on\nPluto at 446 MHz only" as u_check <<decision>>
+rectangle "not used" as u_no <<ghost>>
+
+rectangle "**Cause**" as hc <<ghost>>
+rectangle "**Trait we measure**" as ht <<ghost>>
+rectangle "**How the pipeline uses it**" as hu <<ghost>>
+hc -[hidden]-> ht
+ht -[hidden]-> hu
+
+xtal --> t_rel
+xtal --> t_abs
+rx --> t_abs
+rx --> t_rx
+rx --> t_floor
+osc --> t_line
+noise --> t_wander
+warm --> t_drift
+fw --> t_tone
+
+t_rel --> u_id
+t_line --> u_anchor
+t_wander --> u_split
+t_drift --> u_narrow
+t_tone --> u_narrow
+t_floor --> u_check
+t_abs --> u_no
+t_rx --> u_no
+
+legend bottom
+  teal: hardware trait of the transmitter, used   amber: used with care   white: rejected
+endlegend
+@enduml

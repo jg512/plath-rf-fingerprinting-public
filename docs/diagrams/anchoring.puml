@@ -1,0 +1,28 @@
+@startuml anchoring
+!include style.iuml
+title Why the offset relative to an anchor radio does not depend on the receiver
+left to right direction
+
+rectangle "**What a receiver reads**\noffset = crystal error of the radio\n       - LO error of the receiver\n       (both scale with the carrier, so use ppm)" as read <<plain>>
+
+frame "HackRF, one session" as H {
+  rectangle "D05:  x5 - h" as h5 <<proc>>
+  rectangle "D02:  x2 - h   **anchor**" as h2 <<decision>>
+  rectangle "D03:  x3 - h" as h3 <<proc>>
+}
+frame "Pluto, same session" as P {
+  rectangle "D05:  x5 - p" as p5 <<proc>>
+  rectangle "D02:  x2 - p   **anchor**" as p2 <<decision>>
+  rectangle "D03:  x3 - p" as p3 <<proc>>
+}
+
+rectangle "**After subtracting the anchor**\nD05:  x5 - x2 = -0.69 ppm\nD02:  0\nD03:  x3 - x2 = +0.72 ppm\nh and p are gone: the same on both receivers" as rel <<known>>
+
+rectangle "**What still moves it**\nreceiver LO drifting between recordings\n   (up to 0.06 ppm per minute seen)\nthe radios' crystals on a new day or band\n   (median 0.07 ppm, up to 0.6 ppm)\nwarm-up of D01 and D04 (no fixed slot)" as caveat <<ghost>>
+
+read --> H
+read --> P
+h2 --> rel
+p2 --> rel
+rel --> caveat
+@enduml

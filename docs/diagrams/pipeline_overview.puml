@@ -1,0 +1,31 @@
+@startuml pipeline_overview
+!include style.iuml
+skinparam defaultFontSize 16
+skinparam defaultTextAlignment center
+skinparam nodesep 30
+skinparam ranksep 46
+left to right direction
+
+title Pipeline at a glance
+
+file "**Radio signal**\n\n5 s of I/Q\nHackRF or Pluto\n446 or 149 MHz" as raw <<data>>
+
+rectangle "**1  Measure**\n\ncrystal offset\nprivate spectral lines\ncarrier wander and drift\nCTCSS tone" as measure <<proc>>
+
+rectangle "**2  Anchor**\n\nevery offset in ppm\nrelative to one\nanchor radio,\nper receiver and band" as anchor <<proc>>
+
+rectangle "**3  Group**\n\nunsupervised:\nradios fall into\nfixed ppm slots,\nleftovers cluster" as group <<proc>>
+
+rectangle "**4  Decide**\n\nknown radio\nor unknown,\nwith a score" as decide <<decision>>
+
+file "**Answer**\n\nD01 to D05\nor unknown\n+ cluster id" as out <<data>>
+
+raw --> measure
+measure --> anchor
+anchor --> group
+group --> decide
+decide --> out
+
+skinparam captionFontSize 14
+caption Settings only narrow the candidates. Identity comes from hardware: how each radio's crystal behaves.
+@enduml

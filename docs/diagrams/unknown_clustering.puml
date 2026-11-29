@@ -1,0 +1,39 @@
+@startuml unknown_clustering
+!include style.iuml
+title Grouping the segments predicted unknown into emitters
+
+start
+:segments with pred = unknown
+offset to the domain anchor in ppm (rel), marker class; <<data>>
+
+partition "Inside one domain" {
+  :split by class: plain, 114.8 Hz tone, 123.0 Hz tone, line
+  HackRF only: plain with a broad bump at 3976 Hz
+  (coarse spectrum > 2 dB) is kept apart from flat; <<proc>>
+  :sort each class by rel; <<proc>>
+  :cut where two neighbours are further apart than the gap
+  Pluto 149 MHz: 0.1 ppm    HackRF 149 MHz: 0.034 ppm
+  446 MHz: 30 Hz = 0.067 ppm    114.8 Hz class: twice that; <<decision>>
+  :local group = one radio in one domain
+  median rel, size; <<data>>
+}
+
+partition "Across domains (other receiver, other site)" {
+  :for each group: nearest group of the same class
+  in every other domain; <<proc>>
+  if (distance <= sqrt(s_a^2 + s_b^2 + 0.35^2) ppm\nand each is the other's best match?) then (yes)
+    :join the two groups; <<proc>>
+  else (no)
+    :keep apart; <<ghost>>
+  endif
+  note right
+    s_a, s_b: MAD spread of the
+    anchor segments in each domain
+    (0.1 ppm with fewer than 3)
+  end note
+}
+
+:name the joined groups U1, U2, ... largest first; <<proc>>
+:cluster column, empty for segments predicted known; <<data>>
+stop
+@enduml

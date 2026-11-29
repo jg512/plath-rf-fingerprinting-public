@@ -1,0 +1,57 @@
+@startuml decision_hierarchy
+!include style.iuml
+title Decision per domain (one receiver at one frequency)
+
+start
+partition "Once per domain, from unlabelled test segments" {
+  :marker class per segment
+  tone 123.0 Hz, tone 114.8 Hz, 70 Hz comb, D02 line, plain; <<proc>>
+  :adopt lineless D02 tails
+  toneless, no key-up, within 0.034 ppm of a group of line segments,
+  at most ceil(0.5 x line segments) of them; <<decision>>
+  :anchor = median offset of the D02 line segments
+  (no line in the domain: the 123.0 Hz class minus -0.69 ppm)
+  rel = offset of each segment minus anchor, in ppm; <<proc>>
+  :LO stable?
+  5-95 % spread of the 123.0 Hz class and of the line class
+  below 0.3 ppm (classes with 10 or more segments); <<decision>>
+}
+
+partition "Per segment, by marker class" {
+  if (123.0 Hz tone,\ndeviation > 1000 Hz?) then (yes)
+    if (rel inside -0.69 +- 0.6 ppm\nand floors fit (Pluto 446 only)?) then (yes)
+      :D05; <<known>>
+    else (no)
+      :unknown; <<ghost>>
+    endif
+  elseif (114.8 Hz tone,\ndeviation 200-600 Hz?) then (yes)
+    if (rel inside -4.5 .. -0.9 ppm\nand drift, wander or floors\nfit one of the two radios?) then (yes)
+      if (wander pooled over the\ncarrier chain > 0.19 Hz?) then (yes)
+        :D01; <<known>>
+      else (no)
+        :D04; <<known>>
+      endif
+    else (no)
+      :unknown; <<ghost>>
+    endif
+  elseif (D02 line, or\nadopted tail?) then (yes)
+    :D02; <<known>>
+  else (toneless)
+    if (LO stable in this domain?) then (yes)
+      if (in the group of 3 or more segments\nnearest to +0.72 ppm, within +-0.6 ppm,\nand floors not grossly off (Pluto 446)?) then (yes)
+        :D03; <<known>>
+      else (no)
+        :unknown; <<ghost>>
+      endif
+    else (no)
+      if (70 Hz comb class, and the other\nreceiver called this class D03?) then (yes)
+        :D03; <<known>>
+      else (no)
+        :unknown; <<ghost>>
+      endif
+    endif
+  endif
+}
+:base score per call, then the calibrated unknown score; <<proc>>
+stop
+@enduml

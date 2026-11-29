@@ -1,0 +1,34 @@
+@startuml score_model
+!include style.iuml
+title The unknown score of one test segment
+
+start
+:candidates = library radios whose marker class matches the segment; <<proc>>
+if (any candidate?) then (no)
+  :marker conflict: distance set very high; <<ghost>>
+else (yes)
+  :per candidate, squared z terms
+  **z_c**  offset to the candidate's slot, in ppm
+  **z_s**  drift slope      **z_r**  log carrier wander
+  **z_f**  notched floors (Pluto at 446 MHz only)
+  **x**    sits nearer to the slot of a radio it cannot be
+  **z_l**  weak D02 line on the Pluto; <<proc>>
+  :D2 = 0.25 z_c2 + 0 z_s2 + 2 z_r2 + 2 z_f2 + 2 x + z_l2
+  slot spread widened by: receiver tolerance (HackRF 0.4, Pluto 0.1 ppm),
+  the domain's own slot error, a 0.35 ppm retrace; <<decision>>
+  :keep the candidate with the smallest D2; <<proc>>
+endif
+:p = logistic(1.517 ln(1 + D2) - 3.900); <<decision>>
+:raise p where one receiver names a radio more often
+than the other receiver's count backs (weight 0.8); <<proc>>
+:floors on p for calls that rest on little
+D03 by slot 0.25, class link 0.3, adopted tail 0.3
+114.8 Hz on HackRF 0.2, 123.0 Hz outside Pluto 446 0.2
+D01/D04 on HackRF with a small likelihood ratio 0.8; <<decision>>
+if (pred = unknown?) then (yes)
+  :unknown_score = 0.5 + 0.5 p; <<known>>
+else (no)
+  :unknown_score = 0.5 p; <<known>>
+endif
+stop
+@enduml

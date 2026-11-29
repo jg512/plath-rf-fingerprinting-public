@@ -1,0 +1,34 @@
+@startuml core_idea
+!include style.iuml
+title The idea: measure what the oscillator does, then group without labels
+
+rectangle "**The data**\n1 session, 1 site, 1 band, 2 receivers\nabout 4 independent emissions per radio\nabout 20 min of labelled signal" as data <<data>>
+
+rectangle "**Learn from spectra, end to end**\nsmall CNN on FM and envelope spectra\nheld-out run:       0.927\nother receiver:     0.277  (chance 0.20)\nit learned the receiver" as nn <<ghost>>
+
+frame "(a) Classical measurements of physical traits" as A {
+  rectangle "carrier offset\nmedian instantaneous\nfrequency" as m1 <<proc>>
+  rectangle "drift while keyed\nquadratic fit of the\ncarrier track" as m2 <<proc>>
+  rectangle "wander, 1-20 Hz\ncontinuous 5 s track,\nresidual spectrum" as m3 <<proc>>
+  rectangle "private lines\ncoherent FFT,\n0.2 Hz bins, in Hz" as m4 <<proc>>
+}
+
+frame "(b) Unsupervised grouping of what the traits show" as B {
+  rectangle "**anchor per domain**\nfind D02 by its line,\nsubtract its offset:\nthe receiver cancels" as g1 <<decision>>
+  rectangle "**slots in relative ppm**\ngroups of segments\nat +0.72 and -0.69 ppm,\none group per slot" as g2 <<decision>>
+  rectangle "**clusters of unseen radios**\ngroups by offset,\nlinked across receivers\nand sites" as g3 <<decision>>
+}
+
+rectangle "known radio, or unknown with a cluster id" as out <<known>>
+
+data --> nn : too little\nto learn from
+data --> A
+m1 --> g1
+m4 --> g1
+g1 --> g2
+m2 --> g2
+m3 --> g2
+g1 --> g3
+g2 --> out
+g3 --> out
+@enduml
