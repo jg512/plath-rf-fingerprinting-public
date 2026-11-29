@@ -16,3 +16,10 @@ All figures are plots of measurements; none contains recordings or segment ids.
 internal file names from their titles; the plotted values are unchanged. `fig1`, `fig2`
 and `fig3` need per-window readings of the training data that the pipeline does not
 produce, so there is no generator script for them here yet.
+
+## Diagrams
+
+The SVG files in this folder are diagrams, not measurements. They are rendered from the PlantUML sources in
+`docs/diagrams/` with the shared style `style.iuml`; the table of all diagrams and the render command are at the end
+of [`docs/architecture.md`](../architecture.md#diagram-sources). `pipeline_overview.png` is the same picture as
+`pipeline_overview.svg` at high resolution, for slides.

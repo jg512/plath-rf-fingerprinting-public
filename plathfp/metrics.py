@@ -1,7 +1,7 @@
 # Scoring code of the challenge, copied without changes from the organisers' starter kit
 # (starter/evaluate.py). MIT licence, Copyright (c) 2026 Plath GmbH & Co. KG, see
 # starter/LICENSE. The pipeline uses validate(), _macro_f1() and _auroc() from it.
-# tests/test_metrics.py checks that this copy and starter/evaluate.py stay identical.
+# tests/test_io_metrics.py checks that this copy and starter/evaluate.py stay identical.
 """Official scoring code of the PLATH RF fingerprinting challenge.
 
 The leaderboard server runs exactly this code. Use it locally on the validation split:
